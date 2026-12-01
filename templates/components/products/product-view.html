@@ -213,25 +213,25 @@
             <div class="availLabel">
                 <ul>
                 {{#if (getVar "field_status") "===" "Discontinued"}}
-                        <li><i class="fa-sharp fa-regular fa-circle-xmark" style="color: red;"></i><div>AVAILABILITY<span>This item has been discontinued.</span></div></li>
+                        <li><i class="fa-regular fa-circle-xmark" style="color: red;"></i><div>AVAILABILITY<span>This item has been discontinued.</span></div></li>
                 {{/if}}
                 
                 {{#if product.call_for_price}}
-                    <li><i class="fa-sharp fa-regular fa-circle-xmark" style="color: red;"></i><div>AVAILABILITY<span>{{product.call_for_price}}</span></div></li>
+                    <li><i class="fa-regular fa-circle-xmark" style="color: red;"></i><div>AVAILABILITY<span>{{product.call_for_price}}</span></div></li>
                 {{/if}}
     
                 {{#if product.out_of_stock}}  
-                    <li><i class="fa-sharp fa-regular fa-circle-xmark" style="color: red;"></i><div>OUT OF STOCK<span>Let us notify you when stock arrives.</span></div></li>
+                    <li><i class="fa-regular fa-circle-xmark" style="color: red;"></i><div>OUT OF STOCK<span>Let us notify you when stock arrives.</span></div></li>
                 {{else product.stock_level}}
-                    <li><i class="far fa-check-circle"></i> <div>IN STOCK<span>Order your's today!</span></div></li>
+                    <li><i class="fa-regular fa-circle-check"></i> <div>IN STOCK<span>Order your's today!</span></div></li>
                 {{/if}}
     
                 {{#if product.pre_order}}
-                    <li><i class="fa-sharp fa-regular fa-triangle-exclamation" style="color: yellow; margin-bottom:15px"></i><div>PRE-ORDER<span>This product is available for pre-order. {{#if product.release_date}}<br><i>{{product.release_date}}</i>.{{/if}}</span></div></li>
+                    <li><i class="fa-regular fa-triangle-exclamation" style="color: yellow; margin-bottom:15px"></i><div>PRE-ORDER<span>This product is available for pre-order. {{#if product.release_date}}<br><i>{{product.release_date}}</i>.{{/if}}</span></div></li>
                 {{/if}}
                 
                 <!-- AVAILABILITY -->
-                <li class="is-hidden"><i class="far fa-check-circle"></i>
+                <li class="is-hidden"><i class="fa-regular fa-circle-check"></i>
                   <div>AVAILABILITY
                 	<div class="tooltip">
                 	  {{#if (getVar "field_status") "===" "Special Order"}}
@@ -260,22 +260,22 @@
                 <!-- SHIPPING -->
                 {{#if (getVar "field_status") "!==" "Pickup"}}
                     {{#unless product.availability "In store pickup only"}}
-                	<li class="FS-row hide-this"><i class="far fa-check-circle"></i><div>FREE SHIPPING<span>Item qualifies for free shipping on orders over $149 and under 40lbs.</span></div></li>
+                    <li class="FS-row hide-this"><i class="fa-regular fa-circle-check"></i><div>FREE SHIPPING<span>Item qualifies for free shipping on orders over $149 and under 40lbs.</span></div></li>
                 	<li class="FS-row-heavy hide-this">
                 		{{#if product.shipping.calculated}}
-                			<i class="fa-sharp fa-regular fa-circle-xmark" style="color: red;"></i><div>HEAVY OR OVERSIZED ITEM<span>Shipping will be calculated at checkout.</span></div>
+                            <i class="fa-regular fa-circle-xmark" style="color: red;"></i><div>HEAVY OR OVERSIZED ITEM<span>Shipping will be calculated at checkout.</span></div>
                 		{{else}}
                 			{{#if product.shipping.price.value '===' 0}}
-                				<i class="far fa-check-circle"></i><div>SHIPPING INCLUDED<span>Shipping is included in the bundle price.</span></div>
+                                <i class="fa-regular fa-circle-check"></i><div>SHIPPING INCLUDED<span>Shipping is included in the bundle price.</span></div>
                 			{{else}}
-                				<i class="fa-sharp fa-regular fa-circle-xmark" style="color: red;"></i><div>HEAVY OR OVERSIZED ITEM<span>This item has a fixed shipping cost of {{product.shipping.price.formatted}}</span></div>
+                                <i class="fa-regular fa-circle-xmark" style="color: red;"></i><div>HEAVY OR OVERSIZED ITEM<span>This item has a fixed shipping cost of {{product.shipping.price.formatted}}</span></div>
                 			{{/if}}
                 		{{/if}}
                 	</li>
                 	{{/unless}}
                 {{/if}}
                 <!-- IN STORE PICKUP -->
-                <li><i class="far fa-check-circle"></i><div>IN STORE PICK-UP<span>Save time and pickup in store.</span></div></li>
+                <li><i class="fa-regular fa-circle-check"></i><div>IN STORE PICK-UP<span>Save time and pickup in store.</span></div></li>
                 </ul>
             </div>
         </div>
