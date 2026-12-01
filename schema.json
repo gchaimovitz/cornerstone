@@ -3703,16 +3703,6 @@
       },
       {
         "type": "heading",
-        "content": "Multiple Quantity Pick List"
-      },
-      {
-        "type": "checkbox",
-        "label": "Enable Multiple Quantity Pick List",
-        "id": "enable_mul_quantity_picklist",
-        "force_reload": true
-      },
-      {
-        "type": "heading",
         "content": "Sticky Add To Cart"
       },
       {

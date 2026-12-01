@@ -8,7 +8,6 @@ import ProductDetails from './common/product-details';
 import videoGallery from './product/video-gallery';
 import { classifyForm } from './common/utils/form-utils';
 import modalFactory from './global/modal';
-import haloMultipleProductOptions from './halothemes/haloMultipleProductOptions';
 import haloStickyAddToCart from './halothemes/haloStickyAddToCart';
 
 export default class Product extends PageManager {
@@ -40,14 +39,6 @@ export default class Product extends PageManager {
         videoGallery();
 
         this.bulkPricingHandler();
-
-        // Halo Custom
-        if (this.context.themeSettings.enable_mul_quantity_picklist) {
-            haloMultipleProductOptions(this.context);
-            $('.pick-list-option-default').remove();
-        } else {
-            $('.muiltiple-picklist-wrapper').remove();
-        }
 
         haloStickyAddToCart($('.productView'), this.context);
 

@@ -762,7 +762,6 @@
         "paymentbuttons-provider-sorting": [
           "paypal"
         ],
-        "enable_mul_quantity_picklist": true,
         "halo_brandAZlayout": true,
         "brandpage_brands_per_page": 1000,
         "halo_sticky_add_to_cart": true,

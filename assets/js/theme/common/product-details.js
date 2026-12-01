@@ -12,7 +12,6 @@ import { normalizeFormData } from './utils/api';
 import { isBrowserIE, convertIntoArray } from './utils/ie-helpers';
 import bannerUtils from './utils/banner-utils';
 import currencySelector from '../global/currency-selector';
-import Swal from 'sweetalert2';
 
 export default class ProductDetails extends ProductDetailsBase {
     constructor($scope, context, productAttributesData = {}) {
@@ -122,59 +121,6 @@ export default class ProductDetails extends ProductDetailsBase {
             if (this.addToCartValidator.areAll('valid')) {
                 this.addProductToCart(event, $form2[0]);
             }
-        });
-
-        // Custom PickList
-        $('#form-action-picklist').on("click", (event) => {
-            event.preventDefault();
-            this.handleAddPickListOptions().then((response) => {
-                const listItemAddedHtml = response.map((item) => {
-                    return `
-                    <div class="productView-item">
-                        <figure class="productView-image">
-                            <div class="productView-img-container">
-                                <img src="${item.thumbnail}" alt="">
-                            </div>
-                        </figure>
-                        <div class="productView-details">
-                            <h2 class="productView-title">
-                                ${item.name}
-                            </h2>
-                            <div class="productView-brand">
-                                ${item.brand}
-                            </div>
-                            <div class="productView-price">
-                                ${item.quantity} &times; ${item.priceFormatted}
-                            </div>
-                        </div>
-                    </div>
-                `;
-                });
-
-                // Open preview modal and update content
-                if (this.previewModal) {
-                    this.previewModal.open();
-
-                    if (window.ApplePaySession) {
-                        this.previewModal.$modal.addClass('apple-pay-supported');
-                    }
-
-                    this.updateCartContent(this.previewModal, response[0].id, () => {
-                        $('.previewCart-pl-layout .productView').html(listItemAddedHtml);
-                    });
-                } else {
-                    this.$overlay.show();
-                    // if no modal, redirect to the cart page
-                    this.redirectTo(response.data.cart_item.cart_url || this.context.urls.cart);
-                }
-            }).catch((response) => {
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'Product Selection Required',
-                    text: 'Please select a product before proceeding.',
-                    confirmButtonText: 'Got it!'
-                });
-            });
         });
 
         this.updateProductAttributes(productAttributesData);
@@ -466,17 +412,6 @@ export default class ProductDetails extends ProductDetailsBase {
             return;
         }
 
-        if (this.context.themeSettings.enable_mul_quantity_picklist) {
-            const isRequired = $('.muiltiple-picklist-wrapper[required]').length > 0;
-            if (isRequired) {
-                if ($changedOption.is(":checked")) {
-                    $('.muiltiple-picklist-wrapper[required] .productOptions-list-item--none').val($changedOption.val()).trigger('click');
-                }else {
-                    $('.muiltiple-picklist-wrapper[required] .productOptions-list-item--none').val("").trigger('click');
-                }
-            }
-        }
-
         utils.api.productAttributes.optionChange(productId, $form.serialize(), 'products/bulk-discount-rates', (err, response) => {
             const productAttributesData = response.data || {};
             const productAttributesContent = response.content || {};
@@ -745,126 +680,50 @@ export default class ProductDetails extends ProductDetailsBase {
             .prop('disabled', true);
 
         this.$overlay.show();
-        const pickListInputEles = $('.productView-details .productOptions-list .productOptions-list-item .form-radio:checked');
 
-        if (this.context.themeSettings.enable_mul_quantity_picklist && pickListInputEles.length > 0) {
-            this.handleAddPickListOptions()
-                .then((response) => {
-                    const listItemAddedHtml = response.map((item) => {
-                        return `
-                            <div class="productView-item">
-                                <figure class="productView-image">
-                                    <div class="productView-img-container">
-                                        <img src="${item.thumbnail}" alt="">
-                                    </div>
-                                </figure>
-                                <div class="productView-details">
-                                    <h2 class="productView-title">
-                                        ${item.name}
-                                    </h2>
-                                    <div class="productView-brand">
-                                        ${item.brand}
-                                    </div>
-                                    <div class="productView-price">
-                                        ${item.quantity} &times; ${item.priceFormatted}
-                                    </div>
-                                </div>
-                            </div>
-                        `;
-                    });
-                    // Add item to cart
-                    utils.api.cart.itemAdd(normalizeFormData(new FormData(form)), (err, response) => {
-                        currencySelector(response.data.cart_id);
-                        const errorMessage = err || response.data.error;
+        // Add item to cart
+        utils.api.cart.itemAdd(normalizeFormData(new FormData(form)), (err, response) => {
+            currencySelector(response.data.cart_id);
+            const errorMessage = err || response.data.error;
 
-                        $addToCartBtn
-                            .val(originalBtnVal)
-                            .prop('disabled', false);
+            $addToCartBtn
+                .val(originalBtnVal)
+                .prop('disabled', false);
 
-                        this.$overlay.hide();
+            this.$overlay.hide();
 
-                        // Guard statement
-                        if (errorMessage) {
-                            // Strip the HTML from the error message
-                            const tmp = document.createElement('DIV');
-                            tmp.innerHTML = errorMessage;
+            // Guard statement
+            if (errorMessage) {
+                // Strip the HTML from the error message
+                const tmp = document.createElement('DIV');
+                tmp.innerHTML = errorMessage;
 
-                            if (!this.checkIsQuickViewChild($addToCartBtn)) {
-                                alertModal().$preModalFocusedEl = $addToCartBtn;
-                            }
-
-                            return showAlertModal(tmp.textContent || tmp.innerText);
-                        }
-
-                        // Open preview modal and update content
-                        if (this.previewModal) {
-                            this.previewModal.open();
-
-                            if (window.ApplePaySession) {
-                                this.previewModal.$modal.addClass('apple-pay-supported');
-                            }
-
-                            if (!this.checkIsQuickViewChild($addToCartBtn)) {
-                                this.previewModal.$preModalFocusedEl = $addToCartBtn;
-                            }
-
-                            this.updateCartContent(this.previewModal, response.data.cart_item.id, () => {
-                                $('.previewCart-pl-layout .productView').append(listItemAddedHtml);
-                            });
-                        } else {
-                            this.$overlay.show();
-                            // if no modal, redirect to the cart page
-                            this.redirectTo(response.data.cart_item.cart_url || this.context.urls.cart);
-                        }
-                    }, { baseUrl: this.context.secureBaseUrl });
-                })
-        } else {
-            // Add item to cart
-            utils.api.cart.itemAdd(normalizeFormData(new FormData(form)), (err, response) => {
-                currencySelector(response.data.cart_id);
-                const errorMessage = err || response.data.error;
-
-                $addToCartBtn
-                    .val(originalBtnVal)
-                    .prop('disabled', false);
-
-                this.$overlay.hide();
-
-                // Guard statement
-                if (errorMessage) {
-                    // Strip the HTML from the error message
-                    const tmp = document.createElement('DIV');
-                    tmp.innerHTML = errorMessage;
-
-                    if (!this.checkIsQuickViewChild($addToCartBtn)) {
-                        alertModal().$preModalFocusedEl = $addToCartBtn;
-                    }
-
-                    return showAlertModal(tmp.textContent || tmp.innerText);
+                if (!this.checkIsQuickViewChild($addToCartBtn)) {
+                    alertModal().$preModalFocusedEl = $addToCartBtn;
                 }
 
-                // Open preview modal and update content
-                if (this.previewModal) {
-                    this.previewModal.open();
+                return showAlertModal(tmp.textContent || tmp.innerText);
+            }
 
-                    if (window.ApplePaySession) {
-                        this.previewModal.$modal.addClass('apple-pay-supported');
-                    }
+            // Open preview modal and update content
+            if (this.previewModal) {
+                this.previewModal.open();
 
-                    if (!this.checkIsQuickViewChild($addToCartBtn)) {
-                        this.previewModal.$preModalFocusedEl = $addToCartBtn;
-                    }
-
-                    this.updateCartContent(this.previewModal, response.data.cart_item.id, () => {
-                        $('.previewCart-pl-layout .productView').append(listItemAddedHtml);
-                    });
-                    } else {
-                    this.$overlay.show();
-                    // if no modal, redirect to the cart page
-                    this.redirectTo(response.data.cart_item.cart_url || this.context.urls.cart);
+                if (window.ApplePaySession) {
+                    this.previewModal.$modal.addClass('apple-pay-supported');
                 }
-            }, { baseUrl: this.context.secureBaseUrl });
-        }
+
+                if (!this.checkIsQuickViewChild($addToCartBtn)) {
+                    this.previewModal.$preModalFocusedEl = $addToCartBtn;
+                }
+
+                this.updateCartContent(this.previewModal, response.data.cart_item.id);
+            } else {
+                this.$overlay.show();
+                // if no modal, redirect to the cart page
+                this.redirectTo(response.data.cart_item.cart_url || this.context.urls.cart);
+            }
+        }, { baseUrl: this.context.secureBaseUrl });
 
         this.setLiveRegionAttributes($addToCartBtn.next(), 'status', 'polite');
     }
@@ -876,9 +735,8 @@ export default class ProductDetails extends ProductDetailsBase {
      * @param {Function} onComplete
      */
     getCartContent(cartItemId, onComplete) {
-        const isEnablePickList = this.context.themeSettings.enable_mul_quantity_picklist;
         const options = {
-            template: isEnablePickList ? 'cart/preview-pick-list' : 'cart/preview',
+            template: 'cart/preview',
             params: {
                 suggest: cartItemId,
             },
@@ -1003,83 +861,6 @@ export default class ProductDetails extends ProductDetailsBase {
             bubbles: true,
             detail: { productDetails },
         }));
-    }
-
-    handleAddPickListOptions() {
-        return new Promise((resolve, reject) => {
-            const pickListInputEles = $('.productView-details .productOptions-list .productOptions-list-item .form-radio:checked');
-            const formDataArray = [];
-            const itemsPlAdded = [];
-
-            if (pickListInputEles.length === 0) {
-                reject('Error: No picklist item selected');
-                return;
-            }
-
-            pickListInputEles.each((index, pickListInputEle) => {
-                const formData = new FormData();
-                const pickListItemEle = $(pickListInputEle).closest('.productOptions-list-item');
-                const inputQuantityEle = $('input[name="plqty[]"]', pickListItemEle);
-                const productId = pickListItemEle.data('product-id');
-                const quantityData = inputQuantityEle.val();
-
-                formData.append("action", "add");
-                formData.append("product_id", productId);
-                formData.append("qty[]", quantityData);
-
-                formDataArray.push(formData);
-            });
-
-            this.addToCart(formDataArray, 0, resolve, itemsPlAdded);
-        });
-    }
-
-    addToCart(form, i, resolve, itemsPlAdded) {
-        if (i > form.length - 1) {
-            resolve(itemsPlAdded);
-            return;
-        }
-
-        // Add item to cart
-        utils.api.cart.itemAdd(form[i], (err, response) => {
-            const errorMessage = err || response.data.error;
-
-            const data = new Promise((resolve, reject) => {
-                utils.api.cart.getCart({ includeSuggestions: true }, (err, response) => {
-                    if (err) {
-                        reject(err);
-                    }
-                    resolve(response);
-                });
-            });
-
-            if (errorMessage) {
-                // Strip the HTML from the error message
-                const tmp = document.createElement('DIV');
-                tmp.innerHTML = errorMessage;
-                alert(tmp.textContent || tmp.innerText);
-                return;
-            }
-
-            data.then((res) => {
-                var listItem = res.lineItems.physicalItems;
-                const currentData = listItem.filter((item) => {
-                    return item.id == response.data.cart_item.id;
-                });
-
-                // Guard statement
-                const priceFormatted = $(`.productView .productOptions-list-item[data-product-id="${response.data.cart_item.product_id}"] .price-value`).text();
-
-                itemsPlAdded.push({
-                    ...response.data.cart_item,
-                    ...currentData[0],
-                    priceFormatted: priceFormatted
-                });
-
-                ++i;
-                this.addToCart(form, i, resolve, itemsPlAdded);
-            });
-        }, { baseUrl: this.context.secureBaseUrl });
     }
 
     updateDateSelector() {
