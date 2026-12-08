@@ -145,32 +145,28 @@ function scrollIntoViewIfNeeded(el, container) {
     }
 }
 
-const $form = $('form[data-cart-item-add]');
-const productId = $form.find('input[name="product_id"]').val();
+document.addEventListener('onProductOptionsChanged', (event) => {
+    const currentSku = event.detail?.data?.sku;
+    if (!currentSku) return;
 
-$form.on('change', () => {
-    $(".sku-row .availData").removeClass("availHL");
+    const row = Array.from(document.querySelectorAll('.sku-row'))
+        .find(el => el.dataset.variantSku === currentSku);
 
-    $.ajax({
-        type: 'POST',
-        url: `/remote/v1/product-attributes/${productId}`,
-        data: $form.serialize(),
-        success: (response) => {
-            const currentSku = response.data.sku;
-            if (!currentSku) return;
+    if (!row) return;
 
-            const $row = $(`.sku-row[data-variant-sku="${currentSku}"] .availData`);
-            if (!$row.length) return;
+    const rowEl = row.querySelector('.availData');
+    if (!rowEl) return;
 
-            const rowEl = $row[0];
-            const container = rowEl.closest('.availContainer');
-            if (!container) return;
+    const container = rowEl.closest('.availContainer');
+    if (!container) return;
 
-            scrollIntoViewIfNeeded(rowEl, container);
-            $row.addClass("availHL");
-        }
+    document.querySelectorAll('.sku-row .availHL').forEach(el => {
+        el.classList.remove('availHL');
     });
-});
 
+    rowEl.classList.add('availHL');
+
+    scrollIntoViewIfNeeded(rowEl, container);
+});
 
 </script>

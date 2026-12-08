@@ -360,7 +360,7 @@
                 "heading": "注文番号 #{number}",
                 "order_contents": "注文内容",
                 "ship_to": "配送先",
-                "ship_to_multi": "{street}、{city}、{state}、{zip}、{country}に配送されたアイテム",
+                "ship_to_multi": "{street} 、 {city} 、 {state} 、 {zip} 、 {country}へ発送します",
                 "ship_to_multi_text": "注文は複数の住所に配送されます",
                 "pickup_details": "ピックアップの詳細",
                 "bill_to": "請求先",
@@ -725,6 +725,7 @@
     },
     "products": {
         "current_stock": "現在の在庫:",
+        "in_stock": "在庫あり",
         "quantity": "数量:",
         "change_product_options": "{name}のオプションを変更する",
         "quantity_decrease": "{name}の数量を減らす",
@@ -818,6 +819,7 @@
         "gift_wrapping_available": "利用可能なオプション",
         "quantity_min": "最小購入可能数量は{quantity}です",
         "quantity_max": "最大購入可能数量は{quantity}です",
+        "quantity_max_picklist": "{name} の最大購入可能数量は {quantity} です。",
         "bulk_pricing": {
             "title": "一括価格:",
             "view": "まとめ買いして保存する",

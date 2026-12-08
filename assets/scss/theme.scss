@@ -4066,6 +4066,50 @@ nav.pagination {
   }
 }
 .mm-cart {
+  // Align mobile quantity label with increment controls
+  @media screen and (max-width: 550px) {
+    .cart-item-quantity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+
+      > .cart-item-label {
+        float: none;
+        flex: 0 0 grid-calc(4, $total-columns);
+        margin-bottom: 0;
+      }
+
+      > .form-increment {
+        display: inline-flex;
+        align-items: center;
+        margin-bottom: 0;
+      }
+
+      > .cart-item-backorder-message,
+      > .cart-item-option-stock {
+        flex-basis: 100%;
+      }
+    }
+  }
+  // Restore desktop cart alignment - Cornerstone 6.20.0+
+  @include breakpoint("medium") {
+    .cart-item-block {
+      vertical-align: middle;
+    }
+
+    .cart-item-info {
+      width: grid-calc(2, $total-columns);
+    }
+
+    .cart-item-quantity {
+      text-align: center;
+      width: auto;
+    }
+
+    .cart-header-quantity {
+      text-align: center;
+    }
+  }
   .cart-total-grandTotal {
     font-weight: bold;
   }

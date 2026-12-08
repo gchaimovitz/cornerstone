@@ -360,7 +360,7 @@
                 "heading": "Pedido n.º {number}",
                 "order_contents": "Contenido del pedido",
                 "ship_to": "Enviar a",
-                "ship_to_multi": "Artículos enviados a {street}, {city}, {state}, {zip}, {country}",
+                "ship_to_multi": "Enviar a {street}, {city}, {state}, {zip}, {country}",
                 "ship_to_multi_text": "El pedido se enviará a varias direcciones",
                 "pickup_details": "Detalles de la recogida",
                 "bill_to": "Facturar a",
@@ -725,6 +725,7 @@
     },
     "products": {
         "current_stock": "Cantidad actual de existencias:",
+        "in_stock": "En existencias",
         "quantity": "Cantidad:",
         "change_product_options": "Cambiar opciones para {name}",
         "quantity_decrease": "Disminuir la cantidad de {name}",
@@ -818,6 +819,7 @@
         "gift_wrapping_available": "Hay opciones disponibles",
         "quantity_min": "La cantidad mínima disponible para tu compra es {quantity}",
         "quantity_max": "La cantidad máxima disponible para tu compra es {quantity}",
+        "quantity_max_picklist": "La cantidad máxima de compra para {name} es {quantity}",
         "bulk_pricing": {
             "title": "Precio al por mayor:",
             "view": "Comprar por volumen y guardar",

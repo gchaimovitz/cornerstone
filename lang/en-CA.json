@@ -360,7 +360,7 @@
                 "heading": "Order #{number}",
                 "order_contents": "Order Contents",
                 "ship_to": "Ship To",
-                "ship_to_multi": "Items shipped to {street}, {city}, {state}, {zip}, {country}",
+                "ship_to_multi": "Ship to {street}, {city}, {state}, {zip}, {country}",
                 "ship_to_multi_text": "Order will be shipped to multiple addresses",
                 "pickup_details": "Pickup Details",
                 "bill_to": "Bill To",
@@ -831,7 +831,9 @@
         },
         "card_default_image_alt": "Image coming soon",
         "quantity_backordered": "{quantity} will be backordered",
-        "quantity_on_hand": "{quantity} ready to ship"
+        "quantity_on_hand": "{quantity} ready to ship",
+        "in_stock": "in stock",
+        "quantity_max_picklist": "The maximum purchasable quantity for {name} is {quantity}"
     },
     "invoice": {
         "for_order": "{name} Invoice for Order #{id}",

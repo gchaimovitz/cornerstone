@@ -360,7 +360,7 @@
                 "heading": "Bestelnummer {number}",
                 "order_contents": "Inhoud bestelling",
                 "ship_to": "Verzenden naar",
-                "ship_to_multi": "Artikelen verzonden naar {street}, {city}, {state}, {zip}, {country}",
+                "ship_to_multi": "Verzenden naar {street}, {city}, {state}, {zip}, {country}",
                 "ship_to_multi_text": "Bestelling wordt verzonden naar meerdere adressen",
                 "pickup_details": "Afhaalgegevens",
                 "bill_to": "Factureren aan",
@@ -725,6 +725,7 @@
     },
     "products": {
         "current_stock": "Huidige voorraad:",
+        "in_stock": "Op voorraad",
         "quantity": "Aantal:",
         "change_product_options": "Opties wijzigen voor {name}",
         "quantity_decrease": "Hoeveelheid verlagen van {name}",
@@ -818,6 +819,7 @@
         "gift_wrapping_available": "Opties beschikbaar",
         "quantity_min": "De minimale aankoophoeveelheid is {quantity}",
         "quantity_max": "De maximale aankoophoeveelheid is {quantity}",
+        "quantity_max_picklist": "De maximale aankoophoeveelheid voor {name} is {quantity}",
         "bulk_pricing": {
             "title": "Bulkprijzen:",
             "view": "Koop in bulk en bespaar geld",

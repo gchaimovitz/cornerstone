@@ -360,7 +360,7 @@
                 "heading": "Bestilling #{number}",
                 "order_contents": "Innhold i bestilling",
                 "ship_to": "Send til",
-                "ship_to_multi": "Varer sendt til {street}, {city}, {state}, {zip}, {country}",
+                "ship_to_multi": "Send til {street}, {city}, {state}, {zip}, {country}",
                 "ship_to_multi_text": "Bestillingen sendes til flere adresser",
                 "pickup_details": "Hentedetaljer",
                 "bill_to": "Fakturer til",
@@ -725,6 +725,7 @@
     },
     "products": {
         "current_stock": "Nåværende lager:",
+        "in_stock": "På lager",
         "quantity": "Antall:",
         "change_product_options": "Endre alternativer for {name}",
         "quantity_decrease": "Reduser mengde av {name}",
@@ -818,6 +819,7 @@
         "gift_wrapping_available": "Alternativer tilgjengelig",
         "quantity_min": "Minste kjøpsantall er {quantity}",
         "quantity_max": "Maksimal kjøpsantall er {quantity}",
+        "quantity_max_picklist": "Det maksimale antallet man kan kjøpe for {name} er {quantity}",
         "bulk_pricing": {
             "title": "Masseprising:",
             "view": "Kjøp mange og spar",

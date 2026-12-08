@@ -2,9 +2,13 @@
 {{inject 'availableOnHand' product.available_on_hand}}
 {{inject 'availableForBackorder' product.available_for_backorder}}
 {{inject 'availableToSell' product.available_to_sell}}
+{{inject 'unlimitedBackorder' product.unlimited_backorder}}
+{{inject 'showQuantityOnBackorder' product.show_quantity_on_backorder}}
 {{inject 'showBackorderAvailabilityPrompt' product.show_backorder_availability_prompt}}
 {{inject 'backorderAvailabilityPrompt' product.backorder_availability_prompt}}
 {{inject 'quantityBackorderedMessage' (lang 'products.quantity_backordered' quantity='__QTY__')}}
+{{inject 'quantityMaxMessage' (lang 'products.quantity_max' quantity='__QTY__')}}
+{{inject 'quantityMaxPicklistMessage' (lang 'products.quantity_max_picklist' name='__NAME__' quantity='__QTY__')}}
 {{inject 'backorderMessages' backorder_messages}}
 {{inject 'showBackorderMessage' product.show_backorder_message}}
 
@@ -299,7 +303,7 @@
             </div>
 
             {{#all product.show_backorder_availability_prompt product.available_to_sell product.available_for_backorder}}
-                <span class="productView-backorder-availability-prompt" data-backorder-prompt>({{product.backorder_availability_prompt}})</span>
+                <span class="productView-backorder-availability-prompt" data-backorder-prompt>{{product.backorder_availability_prompt}}</span>
             {{else}}
                 <span class="productView-backorder-availability-prompt" data-backorder-prompt style="display:none;"></span>
             {{/all}}
@@ -308,6 +312,8 @@
                 <span data-qty-backordered-message></span>
                 <span data-backorder-message></span>
             </p>
+
+            <ul class="productView-picklist-backorder" data-picklist-backorder-list style="display:none;"></ul>
 
             {{> components/products/add-to-cart with_wallet_buttons=true}}
 

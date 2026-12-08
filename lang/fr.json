@@ -360,7 +360,7 @@
                 "heading": "Commande n° {number}",
                 "order_contents": "Contenu de la commande",
                 "ship_to": "Expédier à",
-                "ship_to_multi": "Articles expédiés à {street}, {city}, {state}, {zip}, {country}",
+                "ship_to_multi": "Expédier à l'adresse : {street}, {city}, {state}, {zip}, {country}",
                 "ship_to_multi_text": "La commande sera livrée à plusieurs adresses",
                 "pickup_details": "Détails sur le retrait",
                 "bill_to": "Facturer à",
@@ -725,6 +725,7 @@
     },
     "products": {
         "current_stock": "Stock actuel :",
+        "in_stock": "En stock",
         "quantity": "Quantité :",
         "change_product_options": "Modifier les options pour {name}",
         "quantity_decrease": "Diminuer la quantité pour {name}",
@@ -818,6 +819,7 @@
         "gift_wrapping_available": "Options disponibles",
         "quantity_min": "La quantité minimale pouvant être achetée est de {quantity}",
         "quantity_max": "La quantité maximale pouvant être achetée est de {quantity}",
+        "quantity_max_picklist": "La quantité maximale pouvant être achetée pour {name} est de {quantity}",
         "bulk_pricing": {
             "title": "Prix avec remise sur quantité :",
             "view": "Achetez en grande quantité et économisez",
