@@ -374,6 +374,72 @@ describe('PicklistBackorder', () => {
             expect($items.eq(0).text()).not.toContain('|');
         });
 
+        it('falls back to the default message when backorder_message_id is null', () => {
+            $scope = buildScope(oneAttr('Bundle 1', 98, 'opt'));
+            const renderer = new PicklistBackorder($scope, {
+                ...context,
+                backorderMessages: [
+                    { id: 1, message: 'Ships in 2 weeks', is_default: true },
+                    { id: 2, message: 'Backorder message 1' },
+                ],
+            });
+
+            renderer.render({
+                selected_picklist_options: [selection()],
+                picklist_products_details: [detail({
+                    available_on_hand: 0,
+                    available_for_backorder: 10,
+                    backorder_message_id: null,
+                })],
+            }, 5);
+
+            const $items = $('[data-picklist-backorder-list] li', $scope);
+            expect($items.length).toBe(1);
+            expect($items.eq(0).text()).toContain('Ships in 2 weeks');
+        });
+
+        it('falls back to the default message when backorder_message_id is a dangling reference', () => {
+            $scope = buildScope(oneAttr('Bundle 1', 98, 'opt'));
+            const renderer = new PicklistBackorder($scope, {
+                ...context,
+                backorderMessages: [
+                    { id: 1, message: 'Ships in 2 weeks', is_default: true },
+                    { id: 2, message: 'Backorder message 1' },
+                ],
+            });
+
+            renderer.render({
+                selected_picklist_options: [selection()],
+                picklist_products_details: [detail({
+                    available_on_hand: 0,
+                    available_for_backorder: 10,
+                    backorder_message_id: 9999,
+                })],
+            }, 5);
+
+            const $items = $('[data-picklist-backorder-list] li', $scope);
+            expect($items.length).toBe(1);
+            expect($items.eq(0).text()).toContain('Ships in 2 weeks');
+        });
+
+        it('shows nothing when backorder_message_id is null and the default message is blank', () => {
+            $scope = buildScope(oneAttr('Bundle 1', 98, 'opt'));
+            const renderer = new PicklistBackorder($scope, context);
+
+            renderer.render({
+                selected_picklist_options: [selection()],
+                picklist_products_details: [detail({
+                    available_on_hand: 0,
+                    available_for_backorder: 10,
+                    backorder_message_id: null,
+                })],
+            }, 5);
+
+            const $items = $('[data-picklist-backorder-list] li', $scope);
+            expect($items.length).toBe(1);
+            expect($items.eq(0).text()).not.toContain('|');
+        });
+
         it('omits the message suffix when context.backorderMessages is missing', () => {
             $scope = buildScope(oneAttr('Bundle 1', 98, 'opt'));
             const renderer = new PicklistBackorder(
@@ -424,11 +490,35 @@ describe('PicklistBackorder', () => {
             expect($('[data-picklist-backorder-list] li', $scope).length).toBe(0);
         });
 
-        it('skips the entire line when context.showQuantityOnBackorder is false', () => {
+        it('shows only the backorder message when showQuantityOnBackorder is false', () => {
             $scope = buildScope(oneAttr('Bundle 1', 98, 'opt'));
             const renderer = new PicklistBackorder(
                 $scope,
                 { ...context, showQuantityOnBackorder: false },
+            );
+
+            renderer.render({
+                selected_picklist_options: [selection()],
+                picklist_products_details: [detail({
+                    available_on_hand: 0,
+                    available_for_backorder: 10,
+                    backorder_message_id: 2,
+                })],
+            }, 5);
+
+            const $items = $('[data-picklist-backorder-list] li', $scope);
+            expect($items.length).toBe(1);
+            const text = $items.eq(0).text();
+            expect(text).toContain('Backorder message 1');
+            expect(text).not.toContain('will be backordered');
+            expect(text).not.toContain('|');
+        });
+
+        it('hides the list when showQuantityOnBackorder is false and no backorder message exists', () => {
+            $scope = buildScope(oneAttr('Bundle 1', 98, 'opt'));
+            const renderer = new PicklistBackorder(
+                $scope,
+                { ...context, showQuantityOnBackorder: false, showBackorderMessage: false },
             );
 
             renderer.render({

@@ -833,7 +833,10 @@
         "quantity_backordered": "{quantity} seront en attente de réapprovisionnement",
         "quantity_on_hand": "{quantity} prêt·s pour expédition",
         "in_stock": "En stock",
-        "quantity_max_picklist": "La quantité maximale pouvant être achetée pour {name} est de {quantity}"
+        "quantity_max_picklist": "La quantité maximale pouvant être achetée pour {name} est de {quantity}",
+        "featured_promotions": {
+            "more_offers": "plus d'offres"
+        }
     },
     "invoice": {
         "for_order": "Facture {name} de la commande n° {id}",

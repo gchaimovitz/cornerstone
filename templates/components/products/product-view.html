@@ -79,6 +79,12 @@
                 {{/if}}  
             </div>            
             {{{region name="product_below_price"}}}
+            {{#if theme_settings.show_featured_promotions}}
+                {{> components/products/promotion-callout
+                    promotions=product.featured_promotions
+                    mode="full"
+                }}
+            {{/if}}
 
             {{#if settings.bulk_discount_enabled}}
                 <div class="productView-info-bulkPricing">
