@@ -884,7 +884,9 @@
         "errorMessage": "There was a problem retrieving your results. Please try again in a few seconds.",
         "quick_search": {
             "input_label": "Search",
-            "input_placeholder": "Search"
+            "input_label_semantic": "Search",
+            "input_placeholder": "Search",
+            "input_placeholder_semantic": "Describe what you're looking for"
         },
         "results": {
             "form_label": "Search Keyword:",

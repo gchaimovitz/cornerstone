@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Draft
 
+## 6.22.0 (09-21-2026)
+- Fix pointer cursor on PDP stock/backorder message text [#2737](https://github.com/bigcommerce/cornerstone/pull/2737)
+- Show option-set rule message on rule-blocked options. [#2735](https://github.com/bigcommerce/cornerstone/pull/2735)
+- Add checkout style overrides for enhanced checkout theme. [#2721](https://github.com/bigcommerce/cornerstone/pull/2721)
+- Added new search placeholder text when semantic is enabled [#2720](https://github.com/bigcommerce/cornerstone/pull/2720)
+
 ## 6.21.0 (07-21-2026)
 - Display featured promotion callouts on product listing pages (product cards and list view) and the PDP, gated by the new `show_featured_promotions` theme setting and the `featured_promotions` context [#2695](https://github.com/bigcommerce/cornerstone/pull/2695)
 - Fix pluralization of the "more offers" label for featured promotion callouts [#2702](https://github.com/bigcommerce/cornerstone/pull/2702)

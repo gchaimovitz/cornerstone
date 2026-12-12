@@ -835,7 +835,7 @@
         "in_stock": "En stock",
         "quantity_max_picklist": "La quantité maximale pouvant être achetée pour {name} est de {quantity}",
         "featured_promotions": {
-            "more_offers": "plus d'offres"
+            "more_offers": "{count, plural, one {offre supplémentaire} other {offres supplémentaires}}"
         }
     },
     "invoice": {
@@ -881,7 +881,9 @@
         "errorMessage": "Une erreur s'est produite lors de la récupération de vos résultats. Veuillez réessayer dans quelques secondes.",
         "quick_search": {
             "input_label": "Rechercher",
-            "input_placeholder": "Rechercher dans la boutique"
+            "input_placeholder": "Rechercher dans la boutique",
+            "input_label_semantic": "Rechercher",
+            "input_placeholder_semantic": "Décrivez ce que vous recherchez"
         },
         "results": {
             "form_label": "Rechercher un mot-clé :",
