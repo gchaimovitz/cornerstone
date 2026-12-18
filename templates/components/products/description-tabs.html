@@ -21,14 +21,31 @@
         <a class="tab-title" href="#tab-reviews">Reviews</a>
     </li>
     
+    {{#if theme_settings.pdp-custom-fields-tab-label}}
+        {{assignVar 'additionalInfoTabLabel' theme_settings.pdp-custom-fields-tab-label}}
+    {{else}}
+        {{assignVar 'additionalInfoTabLabel' (lang 'page_builder.pdp-custom-fields-tab-label')}}
+    {{/if}}
+
+    {{assignVar 'showAdditionalInfoTab' 0}}
+
+    {{#all product.attributes theme_settings.show_attributes_tabs}}
+        {{assignVar 'showAdditionalInfoTab' 1}}
+    {{/all}}
+
     {{#all product.custom_fields theme_settings.show_custom_fields_tabs}}
+        {{assignVar 'showAdditionalInfoTab' 1}}
+    {{/all}}
+
+    {{#if (getVar 'showAdditionalInfoTab')}}
         <li class="tab">
             <a class="tab-title"
-               href="#tab-{{dashcase (lowercase (sanitize theme_settings.pdp-custom-fields-tab-label))}}">
-                {{sanitize theme_settings.pdp-custom-fields-tab-label}}
+            href="#tab-{{dashcase (lowercase (sanitize (getVar 'additionalInfoTabLabel')))}}"
+            >
+                {{sanitize (getVar 'additionalInfoTabLabel')}}
             </a>
         </li>
-    {{/all}}
+    {{/if}}
     
     {{#all settings.show_product_reviews theme_settings.show_product_reviews product.reviews.total}}
         <li class="tab">
@@ -231,13 +248,18 @@
             <div id="SA_review_wrapper" ></div><script type="text/javascript">var sa_product = '{{product.sku}}'; var sa_interval = 5000;function saLoadScript(src) { var js = window.document.createElement('script'); js.src = src; js.type = 'text/javascript'; document.getElementsByTagName("head")[0].appendChild(js); } if (typeof(shopper_first) == 'undefined') saLoadScript('https://www.shopperapproved.com/widgets/31574/product/'+sa_product+'/product-widget/f21pbT0Jv5XC.js'); </script>
     </div>
 
-    {{#all product.custom_fields theme_settings.show_custom_fields_tabs}}
-      <div class="tab-content" id="tab-{{dashcase (lowercase (sanitize theme_settings.pdp-custom-fields-tab-label))}}">
-         <dl class="productView-info">
-            {{> components/products/custom-fields }}
-         </dl>
-      </div>
-    {{/all}}
+    {{#if (getVar 'showAdditionalInfoTab')}}
+    <div class="tab-content" id="tab-{{dashcase (lowercase (sanitize (getVar 'additionalInfoTabLabel')))}}">
+        <dl class="productView-info">
+            {{#if theme_settings.show_attributes_tabs}}
+                {{> components/products/attributes }}
+            {{/if}}
+            {{#if theme_settings.show_custom_fields_tabs}}
+                {{> components/products/custom-fields }}
+            {{/if}}
+        </dl>
+    </div>
+    {{/if}}
     {{#all settings.show_product_reviews theme_settings.show_product_reviews}}
        <div class="tab-content" id="tab-reviews">
            {{> components/products/reviews reviews=product.reviews product=product urls=urls}}

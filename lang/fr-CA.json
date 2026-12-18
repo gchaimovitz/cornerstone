@@ -424,7 +424,9 @@
                 "maestro": "Maestro",
                 "mastercard": "Mastercard",
                 "unionpay": "UnionPay",
-                "visa": "Visa"
+                "visa": "Visa",
+                "bancontact": "Bancontact",
+                "carte_bleue": "Carte Bancaire"
             },
             "ach": "ACH",
             "sepa_direct_debit": "SEPA Direct Debit",
@@ -438,7 +440,12 @@
                 "country": "Pays",
                 "choose_country": "Choisir un pays",
                 "zip_postcode": "Code postal"
-            }
+            },
+            "wallet_types": {
+                "apple_pay": "Apple Pay",
+                "google_pay": "Google Pay"
+            },
+            "card_vaulted_via_wallet": "Stocké en toute sécurité via {wallet}"
         },
         "returns": {
             "heading": "Retours",

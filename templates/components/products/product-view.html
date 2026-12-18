@@ -91,6 +91,14 @@
                     {{> components/products/bulk-discount-rates bulk_discount_rates=product.bulk_discount_rates}}
                 </div>
             {{/if}}
+
+            {{#if product.attributes}}
+                {{#if theme_settings.show_attributes_tabs '!==' true}}
+                    <dl class="productView-info">
+                        {{> components/products/attributes }}
+                    </dl>
+                {{/if}}
+            {{/if}}
         </div>
     </section>
 

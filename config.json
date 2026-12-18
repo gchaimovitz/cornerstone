@@ -1,6 +1,6 @@
 {
   "name": "Cornerstone",
-  "version": "6.22.0",
+  "version": "6.23.0",
   "template_engine": "handlebars_v4",
   "meta": {
     "price": 0,
@@ -107,6 +107,7 @@
     "show_product_reviews": true,
     "show_quick_payment_buttons": true,
     "show_custom_fields_tabs": false,
+    "show_attributes_tabs": false,
     "show_product_weight": true,
     "show_product_dimensions": false,
     "show_product_swatch_names": true,
@@ -382,9 +383,13 @@
     "paymentbuttons-container": "medium",
     "supported_card_type_icons": [
       "american_express",
+      "bancontact",
+      "carte_bleue",
+      "dankort",
       "diners_club",
       "discover",
       "jcb",
+      "maestro",
       "mastercard",
       "unionpay",
       "visa"

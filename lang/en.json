@@ -417,6 +417,8 @@
             "payment_icons_label": "Payment icons",
             "card_types": {
                 "american_express": "American Express",
+                "bancontact": "Bancontact",
+                "carte_bleue": "Carte Bancaire",
                 "credit_card": "Credit Card",
                 "dankort": "Dankort",
                 "diners_club": "Diners Club",
@@ -427,6 +429,11 @@
                 "unionpay": "Union Pay",
                 "visa": "Visa"
             },
+            "wallet_types": {
+                "apple_pay": "Apple Pay",
+                "google_pay": "Google Pay"
+            },
+            "card_vaulted_via_wallet": "Vaulted via {wallet}",
             "ach": "ACH",
             "sepa_direct_debit": "SEPA Direct Debit",
             "paypal": "PayPal",
