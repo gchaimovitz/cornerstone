@@ -1,0 +1,144 @@
+{{assignVar "tegs_pickup_only" 0}}
+
+{{#each product.custom_fields}}
+    {{#if (lowercase (trim name)) '===' "status"}}
+        {{#if (lowercase (trim value)) '===' "pickup"}}
+            {{assignVar "tegs_pickup_only" 1}}
+        {{/if}}
+    {{/if}}
+{{/each}}
+
+{{#if product.availability '===' "In store pickup only"}}
+    {{assignVar "tegs_pickup_only" 1}}
+{{/if}}
+
+{{#unless (getVar "tegs_pickup_only")}}
+
+    {{#if theme_settings.tegs_free_shipping_enabled}}
+
+        {{!-- Default shipping eligibility state --}}
+        {{assignVar "tegs_shipping_state" "conditional"}}
+        {{assignVar "tegs_shipping_reason" "weight_or_dimensions"}}
+
+        {{!-- Evaluate product variants --}}
+        {{#if gql.data.site.product.variants.edges.length}}
+
+            {{> components/tegs/shipping-variants}}
+
+            {{#unless gql.data.site.product.variants.pageInfo.hasNextPage}}
+
+                {{#if (getVar "tegs_variants_excluded") '===' 0}}
+
+                    {{assignVar "tegs_shipping_state" "eligible"}}
+
+                {{else}}
+
+                    {{#if (getVar "tegs_variants_eligible") '===' 0}}
+
+                        {{assignVar "tegs_shipping_state" "excluded"}}
+
+                        {{#if (getVar "tegs_variants_dim_excluded") '===' 0}}
+                            {{assignVar "tegs_shipping_reason" "weight"}}
+                        {{else}}
+                            {{#if (getVar "tegs_variants_weight_excluded") '===' 0}}
+                                {{assignVar "tegs_shipping_reason" "dimensions"}}
+                            {{/if}}
+                        {{/if}}
+
+                    {{/if}}
+
+                {{/if}}
+
+            {{/unless}}
+
+        {{else}}
+
+            {{!-- Evaluate base product --}}
+            {{#if gql.data.site.product}}
+
+                {{> components/tegs/shipping-weight
+                    weight=gql.data.site.product.weight
+                    depth=gql.data.site.product.depth
+                    width=gql.data.site.product.width
+                    height=gql.data.site.product.height
+                    divisor=theme_settings.tegs_shipping_dim_divisor
+                }}
+
+                {{#if (getVar "tegs_billable_weight") '<' theme_settings.tegs_free_shipping_maximum}}
+
+                    {{assignVar "tegs_shipping_state" "eligible"}}
+
+                {{else}}
+
+                    {{assignVar "tegs_shipping_state" "excluded"}}
+
+                    {{#if (getVar "tegs_actual_weight") '>=' theme_settings.tegs_free_shipping_maximum}}
+                        {{assignVar "tegs_shipping_reason" "weight"}}
+                    {{else}}
+                        {{assignVar "tegs_shipping_reason" "dimensions"}}
+                    {{/if}}
+
+                {{/if}}
+
+            {{/if}}
+
+        {{/if}}
+
+        {{!-- Render shipping messaging --}}
+        {{#if (getVar "tegs_shipping_state") '===' "eligible"}}
+
+            <li class="tegs-shipping-eligible">
+                <i class="fa-regular fa-circle-check"></i>
+                <div>FREE SHIPPING*
+                    <span>Eligible on qualifying orders.</span>
+                </div>
+            </li>
+
+        {{else}}
+
+            {{#if (getVar "tegs_shipping_state") '===' "excluded"}}
+
+                <li class="tegs-shipping-excluded">
+                    <i class="fa-regular fa-circle-xmark" style="color: red;"></i>
+                    <div>
+                        FREE SHIPPING EXCLUSION
+                        <span>
+                            {{#if (getVar "tegs_shipping_reason") '===' "weight"}}
+                                This item does not qualify for free shipping
+                                due to its weight.
+                            {{else}}
+                                {{#if (getVar "tegs_shipping_reason") '===' "dimensions"}}
+                                    Due to its package dimensions, this item
+                                    does not qualify for free shipping.
+                                {{else}}
+                                    This item does not qualify for free shipping
+                                    due to its weight or package dimensions.
+                                {{/if}}
+                            {{/if}}
+                            Shipping will be calculated at checkout.
+                            <a href="/shipping/">View shipping policy.</a>
+                        </span>
+                    </div>
+                </li>
+
+            {{else}}
+
+                <li class="tegs-shipping-conditional">
+                    <i class="fa-regular fa-circle-info"></i>
+                    <div>
+                        SHIPPING
+                        <span>
+                            Free shipping eligibility will be determined
+                            at checkout based on your selected product
+                            options and order details.
+                            <a href="/shipping/">View shipping policy.</a>
+                        </span>
+                    </div>
+                </li>
+
+            {{/if}}
+
+        {{/if}}
+
+    {{/if}}
+{{/unless}}

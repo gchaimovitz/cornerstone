@@ -41,7 +41,7 @@
             {{> components/common/alert/alert-success success}}
         {{/if}}
     {{/each}}
-    
+
     <section class="productView-details product-data">
         <div class="productView-product">
             {{#if product.brand}}
@@ -64,8 +64,8 @@
                         {{/or}}
                     </div>
                     {{#if product.brand}}
-                        <div class="mm-brandimg"></div>
-                    {{/if}} 
+                        {{> components/tegs/brand-logo}}
+                    {{/if}}
                 {{/if}}
                 <div class="productView-price">
                     {{#or customer (unless settings.hide_price_from_guests)}}
@@ -75,9 +75,10 @@
                     {{/or}}
                 </div>
                 {{#if product.brand}}
-                    <div class="mm-brandimg"></div>
-                {{/if}}  
-            </div>            
+                    {{> components/tegs/brand-logo}}
+                {{/if}}
+            </div>
+
             {{{region name="product_below_price"}}}
             {{#if theme_settings.show_featured_promotions}}
                 {{> components/products/promotion-callout
@@ -172,7 +173,15 @@
     </section>
 
     <section class="productView-details product-options">
-    <div class="BlockPchecks">
+        {{> components/tegs/shipping-weight
+            weight=gql.data.site.product.weight
+            depth=gql.data.site.product.depth
+            width=gql.data.site.product.width
+            height=gql.data.site.product.height
+            divisor=theme_settings.tegs_shipping_dim_divisor
+        }}
+
+        <div class="BlockPchecks">
         <div class="sku-label"{{#unless product.sku}} style="display: none;"{{/unless}}>
             <strong>{{lang 'products.sku'}}&nbsp;</strong><span data-product-sku>{{product.sku}}</span>
         </div>
@@ -186,23 +195,23 @@
         {{#if product.shipping}}
             <p class="mm-shipping hide-this">
                 {{#if product.shipping.calculated}}
-                <strong>{{lang 'products.shipping'}}</strong> {{lang 'products.shipping_calculated'}}                    
+                <strong>{{lang 'products.shipping'}}</strong> {{lang 'products.shipping_calculated'}}
                 {{else}}
                     {{#if product.shipping.price.value '===' 0}}
                         <strong>{{lang 'products.shipping'}}</strong> {{lang 'products.shipping_free'}}
                     {{else}}
-                        <strong>{{lang 'products.shipping'}}</strong> {{lang 'products.shipping_fixed' amount=product.shipping.price.formatted}}                       
+                        <strong>{{lang 'products.shipping'}}</strong> {{lang 'products.shipping_fixed' amount=product.shipping.price.formatted}}
                     {{/if}}
                 {{/if}}
             </p>
         {{/if}}
-        
+
         <!-- AVAILABILITY -->
         <div id="productAvailability">
             {{#each product.custom_fields}}
                 {{#if name "===" "Status"}}
                     {{assignVar "field_status" value}}
-                {{/if}}            
+                {{/if}}
             {{/each}}
             {{#if (getVar "field_status") "!==" "Special Order"}}
                 {{#if gql.data.site.product.variants}}
@@ -233,21 +242,21 @@
                 {{#if (getVar "field_status") "===" "Discontinued"}}
                         <li><i class="fa-regular fa-circle-xmark" style="color: red;"></i><div>AVAILABILITY<span>This item has been discontinued.</span></div></li>
                 {{/if}}
-                
+
                 {{#if product.call_for_price}}
                     <li><i class="fa-regular fa-circle-xmark" style="color: red;"></i><div>AVAILABILITY<span>{{product.call_for_price}}</span></div></li>
                 {{/if}}
-    
-                {{#if product.out_of_stock}}  
+
+                {{#if product.out_of_stock}}
                     <li><i class="fa-regular fa-circle-xmark" style="color: red;"></i><div>OUT OF STOCK<span>Let us notify you when stock arrives.</span></div></li>
                 {{else product.stock_level}}
                     <li><i class="fa-regular fa-circle-check"></i> <div>IN STOCK<span>Order your's today!</span></div></li>
                 {{/if}}
-    
+
                 {{#if product.pre_order}}
                     <li><i class="fa-regular fa-triangle-exclamation" style="color: yellow; margin-bottom:15px"></i><div>PRE-ORDER<span>This product is available for pre-order. {{#if product.release_date}}<br><i>{{product.release_date}}</i>.{{/if}}</span></div></li>
                 {{/if}}
-                
+
                 <!-- AVAILABILITY -->
                 <li class="is-hidden"><i class="fa-regular fa-circle-check"></i>
                   <div>AVAILABILITY
@@ -261,12 +270,12 @@
                 		{{/if}}
                 		<span class="tooltip-text">ETA is only an estimate.</span>
                 	  {{/if}}
-                
+
                 	  {{#or (if (getVar "field_status") "===" "Restricted") (if product.availability "Restricted for sale in Quebec")}}
                 		<script>document.querySelectorAll(".is-hidden").forEach(el => el.classList.remove("is-hidden"));</script>
                 		This product is restricted for sale in Quebec.<span class="tooltip-text">Due to compliance requirements outlined in Quebec's Bill 96, this product is not authorized for sale or shipment into the province of Quebec.</span>
                 	  {{/or}}
-                
+
                 	  {{#or (if (getVar "field_status") "===" "Pickup") (if product.availability "In store pickup only")}}
                 		<script>document.querySelectorAll(".is-hidden").forEach(el => el.classList.remove("is-hidden"));</script>
                 		This product is available for in store pickup only.<span class="tooltip-text">Due to oversize item we cannot ship via courier.</span>
@@ -276,25 +285,21 @@
                 </li>
 
                 <!-- SHIPPING -->
-                {{#if (getVar "field_status") "!==" "Pickup"}}
-                    {{#unless product.availability "In store pickup only"}}
-                    <li class="FS-row hide-this"><i class="fa-regular fa-circle-check"></i><div>FREE SHIPPING<span>Item qualifies for free shipping on orders over $149 and under 40lbs.</span></div></li>
-                	<li class="FS-row-heavy hide-this">
-                		{{#if product.shipping.calculated}}
-                            <i class="fa-regular fa-circle-xmark" style="color: red;"></i><div>HEAVY OR OVERSIZED ITEM<span>Shipping will be calculated at checkout.</span></div>
-                		{{else}}
-                			{{#if product.shipping.price.value '===' 0}}
-                                <i class="fa-regular fa-circle-check"></i><div>SHIPPING INCLUDED<span>Shipping is included in the bundle price.</span></div>
-                			{{else}}
-                                <i class="fa-regular fa-circle-xmark" style="color: red;"></i><div>HEAVY OR OVERSIZED ITEM<span>This item has a fixed shipping cost of {{product.shipping.price.formatted}}</span></div>
-                			{{/if}}
-                		{{/if}}
-                	</li>
-                	{{/unless}}
-                {{/if}}
+                    {{> components/tegs/shipping-info}}
                 <!-- IN STORE PICKUP -->
                 <li><i class="fa-regular fa-circle-check"></i><div>IN STORE PICK-UP<span>Save time and pickup in store.</span></div></li>
                 </ul>
+                {{#if theme_settings.tegs_free_shipping_enabled}}
+                    {{#unless (getVar "tegs_pickup_only")}}
+                        {{#if (getVar "tegs_shipping_state") '===' "eligible"}}
+                            <p class="tegs-shipping-footnote">
+                                * Free shipping on qualifying orders over ${{theme_settings.tegs_free_shipping_minimum}}
+                                before tax and under {{theme_settings.tegs_free_shipping_maximum}} lb billable weight.
+                                Restrictions apply. <a href="/shipping/">View shipping policy.</a>
+                            </p>
+                        {{/if}}
+                    {{/unless}}
+                {{/if}}
             </div>
         </div>
         <!--<div id="flix-minisite" style="visibility:hidden;"></div>-->
@@ -337,7 +342,7 @@
         {{/if}}
         <a class="klaviyo-bis-trigger" href="#"></a>
     </div>
-    
+
     {{#each product.custom_fields}}
         {{#if name "===" "Promotion"}}
         <div class="BlockPromotions">
@@ -361,10 +366,10 @@
         </div>
         {{/if}}
     {{/each}}
-    
+
     {{> components/common/share url=product.url}}
     </section>
-    
+
     <article class="productView-description">
         {{#if theme_settings.show_product_details_tabs}}
             {{> components/products/description-tabs}}

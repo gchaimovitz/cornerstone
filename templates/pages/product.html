@@ -10,13 +10,57 @@ product:
         limit: {{theme_settings.productpage_similar_by_views_count}}
 gql: "query ($productId: Int!) {
   site {
-    product(entityId: $productId) {    
-        variants (first: 25){
-          edges {
+    product(entityId: $productId) {
+        weight {
+            value
+            unit
+        }
+        width {
+            value
+            unit
+        }
+        height {
+            value
+            unit
+        }
+        depth {
+            value
+            unit
+        }
+        brand {
+            entityId
+            name
+            path
+            defaultImage {
+                url(width: 250)
+                altText
+            }
+        }
+       variants (first: 25){
+            pageInfo {
+                hasNextPage
+            }
+            edges {
             node {
-              entityId
-              sku
-              inventory {
+                entityId
+                sku
+                weight {
+                    value
+                    unit
+                }
+                width {
+                    value
+                    unit
+                }
+                height {
+                    value
+                    unit
+                }
+                depth {
+                    value
+                    unit
+                }
+                inventory {
                 aggregated {
                   availableToSell
                 }

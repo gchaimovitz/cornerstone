@@ -43,6 +43,10 @@
     "Firefox ESR"
   ],
   "settings": {
+    "tegs_free_shipping_enabled": true,
+    "tegs_free_shipping_minimum": 149,
+    "tegs_free_shipping_maximum": 40,
+    "tegs_shipping_dim_divisor": 139,
     "channels": [
       {
         "id": 1,

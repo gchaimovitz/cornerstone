@@ -82,14 +82,32 @@ If you are making a change here or in price-range.html, you probably want to mak
         {{/if}}
     </div>
     {{#if page_type '===' 'product'}}
-         <div class="price-section price-section--saving price" {{#unless price.saved}}style="display: none;"{{/unless}}>
-                <div class="you-save">
-                    <span class="price">{{lang 'products.you_save_opening_text'}}</span>
-                    <span data-product-price-saved class="price price--saving">
-                        {{price.saved.formatted}}
-                    </span>
-                    <span class="price">{{lang 'products.you_save_closing_bracket'}}</span>
-                </div>
-         </div>
+        {{assignVar "tegs_savings" ""}}
+
+        {{#if price.saved.value '>' 0}}
+            {{assignVar "tegs_savings" price.saved.formatted}}
+        {{else}}
+            {{#if price.non_sale_price_without_tax.value '>' price.without_tax.value}}
+                {{assignVar "tegs_savings"
+                    (concat "$" (toFixed
+                        (subtract
+                            price.non_sale_price_without_tax.value
+                            price.without_tax.value
+                        )
+                        2
+                    ))
+                }}
+            {{/if}}
+        {{/if}}
+
+        <div class="price-section price-section--saving price" {{#unless (getVar "tegs_savings")}}style="display: none;"{{/unless}}>
+            <div class="you-save">
+                <span class="price">{{lang 'products.you_save_opening_text'}}</span>
+                <span data-product-price-saved class="price price--saving">
+                    {{getVar "tegs_savings"}}
+                </span>
+                <span class="price">{{lang 'products.you_save_closing_bracket'}}</span>
+            </div>
+        </div>
     {{/if}}
 {{/and}}

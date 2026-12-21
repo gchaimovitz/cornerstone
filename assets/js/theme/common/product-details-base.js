@@ -728,9 +728,29 @@ export default class ProductDetailsBase {
             viewModel.rrpWithoutTax.$span.html(price.rrp_without_tax.formatted);
         }
 
-        if (price.saved) {
+        // TEGS: Preserve native MSRP savings and calculate sale savings
+        // when BigCommerce does not provide price.saved.
+        if (price.saved && Number(price.saved.value) > 0) {
             viewModel.priceSaved.$div.show();
             viewModel.priceSaved.$span.html(price.saved.formatted);
+        } else if (
+            price.non_sale_price_without_tax &&
+            price.without_tax &&
+            Number(price.non_sale_price_without_tax.value) > Number(price.without_tax.value)
+        ) {
+            const savings = Number(price.non_sale_price_without_tax.value) -
+                Number(price.without_tax.value);
+
+            const formattedSavings = savings.toLocaleString('en-CA', {
+                style: 'currency',
+                currency: price.without_tax.currency || 'CAD',
+            });
+
+            viewModel.priceSaved.$div.show();
+            viewModel.priceSaved.$span.text(formattedSavings);
+        } else {
+            viewModel.priceSaved.$div.hide();
+            viewModel.priceSaved.$span.empty();
         }
 
         if (price.non_sale_price_with_tax) {

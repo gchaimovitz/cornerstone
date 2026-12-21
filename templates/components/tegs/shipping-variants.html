@@ -1,0 +1,45 @@
+{{!-- Reset variant eligibility counters --}}
+{{assignVar "tegs_variants_eligible" 0}}
+{{assignVar "tegs_variants_excluded" 0}}
+{{assignVar "tegs_variants_weight_excluded" 0}}
+{{assignVar "tegs_variants_dim_excluded" 0}}
+
+{{#each gql.data.site.product.variants.edges}}
+
+    {{> components/tegs/shipping-weight
+        weight=(default node.weight ../gql.data.site.product.weight)
+        depth=(default node.depth ../gql.data.site.product.depth)
+        width=(default node.width ../gql.data.site.product.width)
+        height=(default node.height ../gql.data.site.product.height)
+        divisor=../theme_settings.tegs_shipping_dim_divisor
+    }}
+
+    {{#if (getVar "tegs_billable_weight") '<' ../theme_settings.tegs_free_shipping_maximum}}
+
+        {{assignVar "tegs_variants_eligible"
+            (add (getVar "tegs_variants_eligible") 1)
+        }}
+
+    {{else}}
+
+        {{assignVar "tegs_variants_excluded"
+            (add (getVar "tegs_variants_excluded") 1)
+        }}
+
+        {{#if (getVar "tegs_actual_weight") '>=' ../theme_settings.tegs_free_shipping_maximum}}
+
+            {{assignVar "tegs_variants_weight_excluded"
+                (add (getVar "tegs_variants_weight_excluded") 1)
+            }}
+
+        {{else}}
+
+            {{assignVar "tegs_variants_dim_excluded"
+                (add (getVar "tegs_variants_dim_excluded") 1)
+            }}
+
+        {{/if}}
+
+    {{/if}}
+
+{{/each}}

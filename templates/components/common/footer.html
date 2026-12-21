@@ -17,10 +17,10 @@
                 <div style="min-height: 100px;" class="shopperapproved_widget sa_static sa_count4 sa_horizontal sa_count4 sa_bgWhite sa_colorBlack sa_borderGray sa_noborder sa_FjY sa_fixed sa_showlinks sa_large sa_showdate ">
                 </div>
                     <script type="text/javascript">
-                    var sa_interval = 5000;function saLoadScript(src) { 
-                        var js = window.document.createElement('script'); 
+                    var sa_interval = 5000;function saLoadScript(src) {
+                        var js = window.document.createElement('script');
                         js.src = src; js.type = 'text/javascript';
-                        document.getElementsByTagName("head")[0].appendChild(js); } 
+                        document.getElementsByTagName("head")[0].appendChild(js); }
                         if (typeof(shopper_first) == 'undefined') saLoadScript('//www.shopperapproved.com/widgets/testimonial/3.0/31574.js');
                         shopper_first = true;
                     </script>
@@ -45,7 +45,7 @@
 <footer class="footer" role="contentinfo">
     <h2 class="footer-title-sr-only">{{lang 'footer.title'}}</h2>
     <section id="mm-suscribe">
-        <div class="container">            
+        <div class="container">
             <article class="newsletter" data-section-type="newsletterSubscription">
                 {{#if settings.show_newsletter_box}}
                     {{> components/common/subscription-form}}
@@ -53,25 +53,27 @@
             </article>
         </div>
     </section>
-    
-    <section id="mm-addrs">  
+
+    <section id="mm-addrs">
         <a href="/"><img loading="lazy" src="{{cdn 'img/logo_tegs-footer.png'}} " alt="Logo Footer"></a>
-        <div class="container">  
-            <div class="footerAddrs"></div>    
-            {{!--        
+        <div class="container">
+            <div class="footerAddrs">
+                {{> components/tegs/store-info}}
+            </div>
+            {{!--
             <h3 class="footer-info-heading">{{lang 'footer.info'}}</h3>
             {{#if settings.address}}
-            <article  data-section-type="storeInfo" style="display:none">                
+            <article  data-section-type="storeInfo" style="display:none">
                 <address>{{nl2br settings.address}}</address>
                 {{#if settings.phone_number}}
                     <strong>{{lang 'footer.call_us' phone_number=settings.phone_number}}</strong>
                 {{/if}}
-            </article>            
+            </article>
             {{/if}}
-            --}}  
-            {{{region name="ssl_site_seal--global"}}}    {{!-- Check Page Builder to change this content HTML(global)--}}         
-        </div> 
-    </section>  
+            --}}
+            {{{region name="ssl_site_seal--global"}}}    {{!-- Check Page Builder to change this content HTML(global)--}}
+        </div>
+    </section>
     <section class="footer-info" data-section-type="footer-webPages">
         <div class="container">
             <div>
@@ -112,7 +114,7 @@
                                 Gift Certificates
                                 </a>
                             </li>
-                        {{/if}}                        
+                        {{/if}}
                     </ul>
                     <ul class="TClist">
                         <li><i class="fab fa-cc-visa"></i></li>
@@ -137,17 +139,17 @@
                             <li class="social-printerest"><a href="https://www.pinterest.com/tegstools" target="_blank"><i class="fab fa-pinterest-p"></i></a></li>
                         </ul>
                 </article>
-            </div>            
+            </div>
         </div>
-    </section>  
+    </section>
     <section class="FooterC">
         <div class="container">
             <p><img loading="lazy" src="{{cdn 'img/canada_iconB.svg'}}" alt="" width="33"><a href="/">TEGS Tools</a> © All rights reserved. </p>
             <p>E-commerce Development Agency: <a href="https://marketingmedia.ca/" target="_blank"><img loading="lazy" src="{{cdn 'img/logo_mm.svg'}}" alt="" width="110"></a></p>
-            
+
         </div>
-    </section>       
-    {{!--   
+    </section>
+    {{!--
     <div class="container">
             <article class="footer-info-col footer-info-col--small" >
                 <h3 class="footer-info-heading">{{lang 'footer.navigate'}}</h3>
@@ -184,7 +186,7 @@
                     <li><a href="{{urls.brands}}">{{lang 'common.view_all'}}</a></li>
                 </ul>
             </article>
-            {{/and}}  
+            {{/and}}
         {{#if theme_settings.show_powered_by}}
             <div class="footer-copyright">
                 <p class="powered-by">{{lang 'footer.powered_by'}} <a href="https://www.bigcommerce.com?utm_source=merchant&amp;utm_medium=poweredbyBC" rel="nofollow">BigCommerce</a></p>
@@ -194,7 +196,7 @@
             <div class="footer-copyright">
                 <p class="powered-by">&copy; {{moment format="YYYY"}} {{settings.store_name}} </p>
             </div>
-        {{/if}}        
+        {{/if}}
     </div>
     --}}
 </footer>

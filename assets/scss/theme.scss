@@ -3069,24 +3069,53 @@ li.product {
           }
         }
         .mm-brandimg {
-          display: flex; // Gabe 6/6/2023
-          justify-content: right; // Gabe 6/6/2023
-          margin: auto 0px; // Gabe 6/6/2023
-          a {
-            display: block;
-            max-width: 175px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin: auto 0;
+            min-width: 0;
 
-            img {
-              max-height: 55px;
+            a {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                width: 175px;
+                max-width: 100%;
+                min-width: 0;
+                height: 55px;
+
+                img {
+                    display: block;
+                    max-width: 100%;
+                    max-height: 100%;
+                    width: auto;
+                    height: auto;
+                    object-fit: contain;
+                }
             }
-          }
         }
         .mm-pricinglogo {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          padding: 15px 0;
-          border-top: 1px dotted $whiteB;
-          //border-bottom: 1px dotted $whiteB;
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+            align-items: center;
+            gap: 10px;
+            padding: 15px 0;
+            border-top: 1px dotted $whiteB;
+
+            > * {
+                min-width: 0;
+            }
+
+            .price-section.price--withoutTax {
+                > .price-label,
+                > .price-now-label {
+                    display: block;
+                }
+            }
+
+            @include breakpoint("medium") {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
         @include breakpoint("medium") {
           .BlockPchecks,
@@ -3098,7 +3127,10 @@ li.product {
         .price--withoutTax [data-product-price-without-tax] {
           font-family: "Chivo", sans-serif;
           color: $black;
-          font-size: 48px;
+          font-size: clamp(24px, 8vw, 36px);
+            @include breakpoint("medium") {
+                font-size: 48px;
+            }
           font-weight: bold;
           line-height: 1;
           &.mm-red {
@@ -4526,34 +4558,66 @@ nav.pagination {
       color: #f9f9f9 !important;
     }
     .availLabel {
-        div {
+      ul > li {
+          display: flex;
+          align-items: flex-start;
+          gap: 10px;
+
+          > i,
+          > svg {
+              flex: 0 0 30px;
+              width: 30px;
+              float: none;
+              margin: 0;
+          }
+
+          > div {
+              flex: 1;
+              min-width: 0;
+          }
+      }
+
+      div {
           font-size: 18px;
           color: $blackF;
           font-weight: bold;
-          padding-left: 2.5rem;
+          padding-left: 0;
           line-height: 1.2;
-          @include breakpoint("large") {
-            padding-left: 0;
-          }
-        }
-        span {
+      }
+
+      span {
           display: block;
           font-size: 16px;
           color: $blackG;
           font-weight: normal;
+
+          a {
+              text-decoration: underline;
           }
-        /* Container - relative for absolute positioning of children */
-        .tooltip {
+      }
+      .tegs-shipping-footnote {
+          margin: 12px 0 0;
+          padding-top: 10px;
+          border-top: 1px dotted $whiteB;
+          font-size: 12px;
+          font-weight: normal;
+          line-height: 1.4;
+          color: $blackG;
+
+          a {
+              color: inherit;
+              text-decoration: underline;
+          }
+      }
+      /* Container - relative for absolute positioning of children */
+      .tooltip {
           position: relative;
           cursor: pointer;
           font-size: 16px;
           color: #999999;
           font-weight: normal;
-          margin-left: -40px;
-          @include breakpoint("large") {
-              margin-left: 0;
-          }
-        }
+          margin-left: 0;
+      }
         /* Tooltip text - hidden by default */
         .tooltip .tooltip-text {
           visibility: hidden;

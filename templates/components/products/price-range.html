@@ -105,11 +105,13 @@
 
 {{!-- Never display the "saving price" element by default if there is a price range on the page to be shown --}}
 {{#if page_type '===' 'product'}}
-     <div class="price-section price-section--saving price" style="display: none;">
+    <div class="price-section price-section--saving price" style="display: none;">
+        <div class="you-save">
             <span class="price">{{lang 'products.you_save_opening_text'}}</span>
             <span data-product-price-saved class="price price--saving">
                 {{price.saved.formatted}}
             </span>
             <span class="price">{{lang 'products.you_save_closing_bracket'}}</span>
-     </div>
+        </div>
+    </div>
 {{/if}}

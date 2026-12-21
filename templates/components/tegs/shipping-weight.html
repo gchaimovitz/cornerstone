@@ -1,0 +1,32 @@
+{{!-- Default product weight to 1 lb when missing or zero --}}
+{{assignVar "tegs_actual_weight" 1}}
+
+{{#if weight.value '>' 0}}
+    {{assignVar "tegs_actual_weight" weight.value}}
+{{/if}}
+
+{{!-- Calculate dimensional weight only when all dimensions exist --}}
+{{assignVar "tegs_dim_weight" 0}}
+
+{{#if depth.value '>' 0}}
+    {{#if width.value '>' 0}}
+        {{#if height.value '>' 0}}
+            {{assignVar "tegs_dim_weight"
+                (divide
+                    (multiply
+                        (multiply depth.value width.value)
+                        height.value
+                    )
+                    divisor
+                )
+            }}
+        {{/if}}
+    {{/if}}
+{{/if}}
+
+{{!-- Billable weight is the greater of actual and dimensional weight --}}
+{{assignVar "tegs_billable_weight" (getVar "tegs_actual_weight")}}
+
+{{#if (getVar "tegs_dim_weight") '>' (getVar "tegs_actual_weight")}}
+    {{assignVar "tegs_billable_weight" (getVar "tegs_dim_weight")}}
+{{/if}}

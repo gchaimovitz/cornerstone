@@ -1,0 +1,10 @@
+{{#with gql.data.site.product.brand}}
+    {{#if defaultImage.url}}
+        <div class="mm-brandimg">
+            <a href="{{path}}" aria-label="{{name}}">
+                <img src="{{defaultImage.url}}"
+                     alt="{{name}}">
+            </a>
+        </div>
+    {{/if}}
+{{/with}}
