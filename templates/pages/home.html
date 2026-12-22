@@ -13,9 +13,17 @@ blog:
 ---
 {{#partial "hero"}}
     {{{region name="home_below_menu"}}}
-    {{#and carousel carousel.slides.length}}
-        {{> components/carousel arrows=theme_settings.homepage_show_carousel_arrows play_pause_button=theme_settings.homepage_show_carousel_play_pause_button}}
-    {{/and}}
+
+    {{#if theme_settings.homepage_show_carousel}}
+        {{#if theme_settings.tegs_use_custom_carousel}}
+            {{{region name="home_tegs_carousel"}}}
+        {{else}}
+            {{#if carousel.slides.length}}
+                {{> components/carousel arrows=theme_settings.homepage_show_carousel_arrows play_pause_button=theme_settings.homepage_show_carousel_play_pause_button}}
+            {{/if}}
+        {{/if}}
+    {{/if}}
+
     {{{region name="home_below_carousel"}}}
 {{/partial}}
 
@@ -27,67 +35,7 @@ blog:
    
     
 <div class="main full">
-    <section id="mm-block02">
-        <div class="container">
-            <section class="FeaturesMobile"
-            data-slick='{
-                "arrows": true,
-                "mobileFirst": true,
-                "slidesToShow": 1,
-                "slidesToScroll": 1,
-                "autoplay": true,
-                "autoplaySpeed": 5000,
-                "lazyLoad": "ondemand",
-                "pagination": false,
-                "slide": "[data-hero-slide]",
-                "responsive": [
-                    {
-                        "breakpoint": 1024,
-                        "settings": {
-                            "slidesToScroll": 2,
-                            "slidesToShow": 2
-                        }
-                    },
-                    {
-                        "breakpoint": 1400,
-                        "settings": {
-                            "arrows": false,
-                            "slidesToScroll": 3,
-                            "slidesToShow": 3
-                        }
-                    }
-                ]
-            }'>
-            
-            <div data-hero-slide="0">
-                <a href="/shipping/">
-                    <div class="slideContent">
-                        <div class="slide-1"><i class="fa-light fa-truck-fast fa-3x"></i></div>
-                        <div class="slide-2"><h3>FREE <img src="{{cdn 'img/canada_iconA.svg'}}" width="30" alt="Cross Canada Shipping"> Shipping</h3></div><div class="slide-3"><span>Over <em>$149</em> & under 40lbs</span></div>
-                    </div>
-                </a>
-            </div>
-
-            <div data-hero-slide="1">
-                <a href="/contact-us/">
-                    <div class="slideContent">
-                        <div class="slide-1"><i class="fa-light fa-map-location-dot fa-3x"></i></div>
-                        <div class="slide-2"><h3>2 Hamilton Locations</h3></div><div class="slide-3"><span><em>+</em> Easy online ordering</span></div>
-                    </div>
-                </a>
-            </div>
-
-            <div data-hero-slide="2">
-                <a href="#socialLinks">
-                    <div class="slideContent">
-                        <div class="slide-1"><i class="fa-light fa-laptop-mobile fa-3x"></i></div>
-                        <div class="slide-2"><h3>Get social with us</h3></div><div class="slide-3"><span>Follow <strong>@tegstools</strong></span></div>
-                    </div>
-                </a>
-            </div>
-            </section>
-        </div>
-    </section>
+    {{> components/tegs/home-features}}
     <div id="SA_trust_widget_top_408" class="SA__wrapper" style="overflow: hidden;"></div><script type="text/javascript">function saLoadScript(src) { var js = window.document.createElement('script'); js.src = src; js.type = 'text/javascript'; document.getElementsByTagName("head")[0].appendChild(js); } if (typeof(shopper_first) == 'undefined') saLoadScript('https://www.shopperapproved.com/trust-widgets/31574/top/408.js'); </script>
     {{#if products.featured}}
     <section id="mm-Featured">    

@@ -1,0 +1,103 @@
+<section class="tegsCarousel"
+    aria-label="Homepage promotions"
+    data-tegs-autoplay-speed="{{autoplaySpeed}}"
+    data-slick='{
+        "arrows": {{#if arrows}}true{{else}}false{{/if}},
+        "dots": {{#if dots}}true{{else}}false{{/if}},
+        "mobileFirst": true,
+        "slidesToShow": 1,
+        "slidesToScroll": 1,
+        "autoplay": {{#if autoplay}}true{{else}}false{{/if}},
+        "pauseOnHover": true,
+        "pauseOnFocus": true,
+        "adaptiveHeight": false,
+        "slide": "[data-tegs-slide]"
+    }'>
+
+        {{#each slides}}
+        <div data-tegs-slide="{{@index}}"
+            data-tegs-start-date="{{startDate}}"
+            data-tegs-end-date="{{endDate}}"
+            {{#if startDate}}
+                data-tegs-schedule-pending
+            {{else}}
+                {{#if endDate}}
+                    data-tegs-schedule-pending
+                {{/if}}
+            {{/if}}
+            {{#unless desktopImage.src}}
+                {{#unless mobileImage.src}}
+                    data-tegs-empty-slide
+                    hidden
+                {{/unless}}
+            {{/unless}}
+        >
+
+            {{#if link}}
+                <a class="tegsCarousel-link" href="{{link}}">
+            {{else}}
+                <div class="tegsCarousel-link">
+            {{/if}}
+
+            <picture class="tegsCarousel-picture">
+
+                {{#if mobileImage.src}}
+                    <source
+                        media="(width < 551px)"
+                        srcset="{{mobileImage.src}}"
+                        width="800"
+                        height="800">
+                {{/if}}
+
+                <img
+                    class="tegsCarousel-image"
+                    {{#if desktopImage.src}}
+                        src="{{desktopImage.src}}"
+                        width="1920"
+                        height="600"
+                    {{else}}
+                        {{#if mobileImage.src}}
+                            src="{{mobileImage.src}}"
+                        {{/if}}
+                        width="800"
+                        height="800"
+                    {{/if}}
+                    alt="{{altText}}"
+                    {{#if @first}}
+                        loading="eager"
+                        fetchpriority="high"
+                    {{else}}
+                        loading="lazy"
+                    {{/if}}
+                >
+
+            </picture>
+
+            {{#if link}}
+                </a>
+            {{else}}
+                </div>
+            {{/if}}
+
+        </div>
+    {{/each}}
+
+    <span
+        data-carousel-content-change-message
+        class="aria-description--hidden"
+        aria-live="polite"
+        role="status"
+    ></span>
+
+    {{#if autoplay}}
+        <button
+            data-play-pause-button
+            type="button"
+            class="carousel-play-pause-button"
+            aria-label="Pause automatic slide rotation"
+        >
+            Pause
+        </button>
+    {{/if}}
+
+</section>

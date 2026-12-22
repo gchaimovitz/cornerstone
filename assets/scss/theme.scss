@@ -1168,8 +1168,11 @@ body .quickSearchResults {
 
 //Homepage Default
 .mm-default {
+    .heroCarousel {
+        margin: 0;
+    }
+
     .heroCarousel.slick-initialized {
-        margin: 0px;
         .heroCarousel-image {
             -o-object-fit: contain;
             object-fit: contain;
@@ -1254,8 +1257,14 @@ body .quickSearchResults {
         height: initial;
     }
     .heroCarousel .slick-dots {
-        background-color: #000;
-        bottom: -25px;
+        background: linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0)
+        );
+        bottom: 0;
+        margin: 0;
+        padding: 15px 0 10px;
         li {
           background: transparent;
           padding: 0;
@@ -1294,123 +1303,6 @@ body .quickSearchResults {
 }
 #mm-block02 {
   background: url($PathImgs + "featBg.jpg") repeat-x;
-  .FeaturesMobile {
-    margin: auto;
-    max-width: $MaxWidth;
-    padding: 15px 0;
-    margin-top: 25px;
-    
-    .slick-slide {
-        display: flex;
-        line-height: 2rem;
-    }
-    
-    .slick-next,
-    .slick-prev {
-      background: transparent;
-      border: 0;
-      height: 1rem;
-      width: 1rem;
-
-      @include breakpoint("xsmall") {
-        //250 min
-        margin-top: -5px;
-      }
-      @include breakpoint("small") {
-        //551 min
-        //margin-top: 5px;
-      }
-
-      &::before {
-        width: 1rem;
-        height: 1rem;
-        filter: brightness(0.3); //Convert to black arrows.
-      }
-    }
-    .slick-dots {
-      display: none !important;
-    }
-    .slick-prev {
-      left: -25px;
-    }
-    
-      a {
-        display: block;
-        @include breakpoint("xsmall") { //250px
-          padding: 5px 0 0;
-          text-align: center;
-          margin: auto;
-          h3 {
-            font-size: 24px;
-            img {
-              width: 24px;
-            }
-          }
-          span {
-            font-size: 18px;
-          }
-          svg {
-            display: none;
-            color: $redB;
-            height: 25px;
-          }
-        }
-        @include breakpoint("small") { //1024
-          //padding: 15px 0 0;
-          text-align: left;
-          h3 {
-            font-size: 28px;
-            img {
-              width: 28px;
-            }
-          }
-          span {
-            font-size: 24px;
-          }
-          svg {
-            display: inline-block;
-            height: 25px;
-            margin-right: 10px;
-          }          
-        }
-        h3 {
-          color: $blackD;
-          font-weight: bold;
-          margin: 0;
-          img {
-            display: inline;
-          }
-        }
-        span {
-          font-weight: bold;
-          white-space: nowrap;
-          em,
-          strong {
-            font-style: normal;
-            color: $redB;
-          }
-        }
-      
-        .slideContent {
-          display: grid;
-          grid-template-columns: 0.1fr 1.9fr; 
-          grid-template-rows: 1fr 1fr; 
-          gap: 0px 0px; 
-          grid-template-areas: 
-          "slide-1 slide-2"
-          "slide-1 slide-3";
-        }
-          .slideContent .slide-1 { grid-area: slide-1; margin: auto; }
-          .slideContent .slide-2 { grid-area: slide-2; }
-          .slideContent .slide-3 { grid-area: slide-3; }
-        
-        svg {
-          color: $redB;
-          height: 50px;
-          margin-right: 20px;
-        }
-      }
-  }
 }
 #mm-Featured {
   > .container {
@@ -4728,3 +4620,9 @@ nav.pagination {
     color: #666;
     text-align: right;
 }
+// =============================================================================
+// TEGS CUSTOM COMPONENTS
+// =============================================================================
+
+@import "tegs/carousel";
+@import "tegs/features";

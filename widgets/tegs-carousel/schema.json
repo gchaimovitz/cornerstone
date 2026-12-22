@@ -1,0 +1,104 @@
+[
+  {
+    "type": "tab",
+    "label": "Settings",
+    "sections": [
+      {
+        "label": "Carousel behaviour",
+        "settings": [
+          {
+            "type": "checkbox",
+            "label": "Autoplay",
+            "id": "autoplay",
+            "default": true
+          },
+          {
+            "type": "input",
+            "label": "Slide duration (milliseconds)",
+            "id": "autoplaySpeed",
+            "default": "5000"
+          },
+          {
+            "type": "checkbox",
+            "label": "Show navigation arrows",
+            "id": "arrows",
+            "default": true
+          },
+          {
+            "type": "checkbox",
+            "label": "Show pagination dots",
+            "id": "dots",
+            "default": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "array",
+    "label": "Slides",
+    "id": "slides",
+    "entryLabel": "Slide",
+    "defaultCount": 1,
+    "schema": [
+      {
+        "type": "tab",
+        "label": "Banner",
+        "sections": [
+          {
+            "label": "Banner images",
+            "settings": [
+              {
+                "type": "imageManager",
+                "label": "Desktop image (1920 x 600)",
+                "id": "desktopImage",
+                "default": {
+                  "src": "",
+                  "type": "IMAGE_MANAGER"
+                }
+              },
+              {
+                "type": "imageManager",
+                "label": "Mobile image (800 x 800)",
+                "id": "mobileImage",
+                "default": {
+                  "src": "",
+                  "type": "IMAGE_MANAGER"
+                }
+              },
+              {
+                "type": "input",
+                "label": "ALT text",
+                "id": "altText",
+                "default": ""
+              },
+                            {
+                "type": "input",
+                "label": "Destination URL",
+                "id": "link",
+                "default": ""
+              }
+            ]
+          },
+          {
+            "label": "Promotion scheduling (Eastern Time)",
+            "settings": [
+              {
+                "type": "input",
+                "label": "Start date (YYYY-MM-DD, optional)",
+                "id": "startDate",
+                "default": ""
+              },
+              {
+                "type": "input",
+                "label": "End date (YYYY-MM-DD, inclusive, optional)",
+                "id": "endDate",
+                "default": ""
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,4 +1,5 @@
 import 'slick-carousel';
+import { getTorontoDate, isSlideScheduled } from '../../tegs/carousel-schedule';
 
 import {
     activatePlayPauseButton,
@@ -52,6 +53,46 @@ export default function (context) {
     $('[data-slick]').each((idx, carousel) => {
         // getting element using find to pass jest test
         const $carousel = $(document).find(carousel);
+            if ($carousel.hasClass('tegsCarousel')) {
+            if (context.tegsCarouselShowPlayPause !== true) {
+                $carousel.find('[data-play-pause-button]').remove();
+            }
+
+            // Remove unconfigured banners before Slick initializes.
+            $carousel.children('[data-tegs-empty-slide]').remove();
+
+            // Remove future, expired or invalid scheduled banners.
+            const today = getTorontoDate();
+
+            $carousel.children('[data-tegs-slide]').each((index, slide) => {
+                const $slide = $(slide);
+                const startDate = $slide.attr('data-tegs-start-date') || '';
+                const endDate = $slide.attr('data-tegs-end-date') || '';
+
+                if (!isSlideScheduled(startDate, endDate, today)) {
+                    $slide.remove();
+                } else {
+                    $slide.removeAttr('data-tegs-schedule-pending');
+                }
+            });
+
+            const $slides = $carousel.children('[data-tegs-slide]');
+
+            // Do not initialize an empty carousel.
+            if (!$slides.length) {
+                $carousel.hide();
+                return;
+            }
+
+            // Prioritize the first valid banner.
+            $slides.find('.tegsCarousel-image')
+                .attr('loading', 'lazy')
+                .removeAttr('fetchpriority');
+
+            $slides.first().find('.tegsCarousel-image')
+                .attr('loading', 'eager')
+                .attr('fetchpriority', 'high');
+        }
 
         $carousel.on('init breakpoint swipe', setCarouselState);
         $carousel.on('click', '.slick-arrow, .slick-dots', setCarouselState);
@@ -74,12 +115,42 @@ export default function (context) {
             }
         }
 
-        const isMultipleSlides = $carousel.children().length > 1;
+        const isTegsCarousel = $carousel.hasClass('tegsCarousel');
+
+        const isMultipleSlides = isTegsCarousel
+            ? $carousel.children('[data-tegs-slide]').length > 1
+            : $carousel.children().length > 1;
+
         const customPaging = isMultipleSlides
-            ? () => (
-                '<button data-carousel-dot type="button"></button>'
-            )
+            ? () => ('<button data-carousel-dot type="button"></button>')
             : () => {};
+
+        if (isTegsCarousel) {
+            const settings = $carousel.data('slick') || {};
+            const rawSpeed = Number($carousel.attr('data-tegs-autoplay-speed'));
+
+            settings.autoplaySpeed = Number.isFinite(rawSpeed) && rawSpeed > 0
+                ? Math.min(60000, Math.max(3000, rawSpeed))
+                : 5000;
+
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            settings.autoplay = isMultipleSlides
+                && settings.autoplay === true
+                && !prefersReducedMotion;
+
+            if (prefersReducedMotion) {
+                settings.speed = 0;
+
+                $carousel.find('[data-play-pause-button]')
+                    .text(context.carouselPlayPauseButtonPlay)
+                    .attr('aria-label', context.carouselPlayPauseButtonAriaPlay);
+            }
+            settings.arrows = isMultipleSlides && settings.arrows === true;
+            settings.dots = isMultipleSlides && settings.dots === true;
+
+            $carousel.data('slick', settings);
+        }
 
         $carousel.slick({
             accessibility: false,

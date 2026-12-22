@@ -80,6 +80,7 @@
     "homepage_featured_products_count": 8,
     "homepage_top_products_count": 8,
     "homepage_show_carousel": true,
+    "tegs_use_custom_carousel": false,
     "homepage_show_carousel_arrows": true,
     "homepage_show_carousel_play_pause_button": false,
     "homepage_stretch_carousel_images": false,

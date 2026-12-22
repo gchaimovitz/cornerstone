@@ -1,0 +1,209 @@
+// =============================================================================
+// TEGS RESPONSIVE HOMEPAGE CAROUSEL
+// =============================================================================
+//
+// Desktop: 1920 x 600 (16:5)
+// Mobile:   800 x 800 (1:1)
+// Breakpoint: 551px
+//
+// Reserve banner space before image loading and Slick initialization.
+// =============================================================================
+
+.tegsCarousel {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    // Remove reserved space for pagination dots.
+    // Our dots are positioned directly over the banner.
+    &.slick-dotted {
+        margin-bottom: 0;
+    }
+
+    @media (min-width: $screen-small) {
+        aspect-ratio: 16 / 5;
+    }
+
+    // Display only the first slide before Slick initializes.
+    > [data-tegs-schedule-pending],
+    > [data-tegs-empty-slide] {
+        display: none;
+    }
+
+    &:not(.slick-initialized) {
+        > [data-tegs-slide]:not(:first-child) {
+            display: none;
+        }
+    }
+
+    // Maintain the reserved height after Slick initializes.
+    .slick-list,
+    .slick-track,
+    .slick-slide {
+        height: 100%;
+    }
+
+    [data-tegs-slide] {
+        height: 100%;
+        width: 100%;
+    }
+
+    .tegsCarousel-link,
+    .tegsCarousel-picture,
+    .tegsCarousel-image {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .tegsCarousel-image {
+        object-fit: contain;
+    }
+
+        // Navigation arrows overlaid on the banner.
+    .slick-prev,
+    .slick-next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        margin: 0;
+        z-index: 2;
+        background: transparent;
+        border: 0;
+
+        &:hover,
+        &:focus {
+            background: transparent;
+        }
+
+        &::before {
+            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.85));
+        }
+
+        &:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: -2px;
+        }
+    }
+
+    .slick-prev {
+        left: 15px;
+
+        &::before,
+        &:hover::before {
+            @include carousel-arrow-color(#fff, "prev");
+        }
+    }
+
+    .slick-next {
+        right: 15px;
+
+        &::before,
+        &:hover::before {
+            @include carousel-arrow-color(#fff, "next");
+        }
+    }
+
+    // Pagination indicators overlaid at the bottom centre.
+    .slick-dots {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        margin: 0;
+        padding: 15px 0 10px;
+        text-align: center;
+        z-index: 2;
+        background: linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0)
+        );
+
+        li {
+            width: 28px;
+            height: 24px;
+            padding: 0;
+
+            button {
+                width: 28px;
+                height: 24px;
+                border: 0;
+                background: transparent;
+
+                &::before {
+                    width: 20px;
+                    height: 4px;
+                    top: 10px;
+                    left: 4px;
+                    border-radius: 2px;
+                    background: rgba(255, 255, 255, 0.45);
+                    opacity: 1;
+                }
+
+                &:hover::before {
+                    background: rgba(255, 255, 255, 0.8);
+                }
+
+                &:focus-visible {
+                    outline: 2px solid #fff;
+                    outline-offset: -2px;
+                }
+            }
+
+            &.slick-active {
+                button::before {
+                    background: #fff;
+                }
+            }
+        }
+    }
+
+    // Play/pause control overlaid on the banner.
+    .carousel-play-pause-button {
+        left: auto;
+        right: 15px;
+        bottom: 10px;
+        z-index: 3;
+        background: transparent;
+        border: 0;
+        color: #fff;
+        font-size: 13px;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+
+        &:hover,
+        &:focus {
+            background: transparent;
+            color: #fff;
+        }
+
+        &:hover {
+            text-decoration: underline;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: -2px;
+        }
+    }
+
+    @media (min-width: $screen-small) {
+        .slick-prev {
+            left: 25px;
+        }
+
+        .slick-next {
+            right: 25px;
+        }
+
+        .slick-dots {
+            padding: 20px 0 15px;
+        }
+
+        .carousel-play-pause-button {
+            right: 25px;
+            bottom: 15px;
+            font-size: 14px;
+        }
+    }
+}
