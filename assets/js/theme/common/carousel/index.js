@@ -1,5 +1,6 @@
 import 'slick-carousel';
 import { getTorontoDate, isSlideScheduled } from '../../tegs/carousel-schedule';
+import { getCarouselTransition } from '../../tegs/carousel-transition';
 
 import {
     activatePlayPauseButton,
@@ -53,7 +54,7 @@ export default function (context) {
     $('[data-slick]').each((idx, carousel) => {
         // getting element using find to pass jest test
         const $carousel = $(document).find(carousel);
-            if ($carousel.hasClass('tegsCarousel')) {
+        if ($carousel.hasClass('tegsCarousel')) {
             if (context.tegsCarouselShowPlayPause !== true) {
                 $carousel.find('[data-play-pause-button]').remove();
             }
@@ -135,17 +136,23 @@ export default function (context) {
 
             const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+            // Configure the transition type and duration.
+            Object.assign(settings, getCarouselTransition(
+                $carousel.attr('data-tegs-transition-type'),
+                $carousel.attr('data-tegs-transition-speed'),
+                prefersReducedMotion,
+            ));
+
             settings.autoplay = isMultipleSlides
                 && settings.autoplay === true
                 && !prefersReducedMotion;
 
             if (prefersReducedMotion) {
-                settings.speed = 0;
-
                 $carousel.find('[data-play-pause-button]')
                     .text(context.carouselPlayPauseButtonPlay)
                     .attr('aria-label', context.carouselPlayPauseButtonAriaPlay);
             }
+
             settings.arrows = isMultipleSlides && settings.arrows === true;
             settings.dots = isMultipleSlides && settings.dots === true;
 

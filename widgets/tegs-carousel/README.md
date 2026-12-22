@@ -73,3 +73,60 @@ A residual 44px mobile content shift remains documented for future investigation
 Disable the custom carousel setting to restore the native carousel, or reactivate the previous production theme.
 
 Previous stable Git release: `tegs-cornerstone-6.23.0-refactor.1`.
+
+## TEGS Carousel — Configurable Transitions (carousel.2)
+
+### Page Builder Settings
+
+| Setting | Default |
+| --- | --- |
+| Autoplay | Enabled |
+| Slide duration | 5000 ms |
+| Transition type | Crossfade |
+| Transition duration | 600 ms |
+| Navigation arrows | Enabled |
+| Pagination dots | Enabled |
+
+Supported transitions:
+
+- Crossfade (`fade`)
+- Horizontal slide (`slide`)
+- Instant (`none`)
+
+Transition duration is limited to 0–2000 ms. Invalid or missing transition settings fall back to crossfade at 600 ms.
+
+### Accessibility
+
+- Autoplay pauses on hover and focus.
+- The browser's `prefers-reduced-motion` preference disables autoplay and animated transitions.
+- Windows Animation effects settings can influence this browser preference.
+- Single-slide carousels do not autoplay or display navigation controls.
+
+### Implementation
+
+- `widgets/tegs-carousel/schema.json`
+- `widgets/tegs-carousel/template.html`
+- `assets/js/theme/common/carousel/index.js`
+- `assets/js/theme/tegs/carousel-transition.js`
+- `assets/js/theme/tegs/carousel-transition.spec.js`
+
+Page Builder controls use boolean and select schema types. Existing responsive image sizing and Eastern Time promotion scheduling are retained.
+
+### Production Validation — December 22, 2026
+
+- 226 automated tests passed across 17 suites.
+- Stencil bundle and hosted theme deployment successful.
+- Reduced-motion protection verified in Chrome on Windows.
+- Production widget template and version UUIDs retained.
+- All five original slide configurations preserved.
+- Production autoplay and crossfade confirmed working.
+- Temporary test widget template removed.
+- Original widget template, schema, 179 widget records and 179 placement records backed up outside the repository.
+
+Production widget template UUID: `8a89bdd2-e3ba-4679-978e-2432e2f934af`.
+
+### Rollback
+
+The previous theme release is `tegs-cornerstone-6.23.0-carousel.1`. For a complete rollback, restore the previous theme and, if required, the backed-up widget template, schema and configuration. Widget templates are store-level resources and are not automatically rolled back when switching themes.
+
+Post-deployment Core Web Vitals field validation remains pending.

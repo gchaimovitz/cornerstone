@@ -7,7 +7,7 @@
         "label": "Carousel behaviour",
         "settings": [
           {
-            "type": "checkbox",
+            "type": "boolean",
             "label": "Autoplay",
             "id": "autoplay",
             "default": true
@@ -19,13 +19,41 @@
             "default": "5000"
           },
           {
-            "type": "checkbox",
+            "type": "select",
+            "label": "Transition type",
+            "id": "transitionType",
+            "default": "fade",
+            "typeMeta": {
+              "selectOptions": [
+                {
+                  "label": "Crossfade",
+                  "value": "fade"
+                },
+                {
+                  "label": "Horizontal slide",
+                  "value": "slide"
+                },
+                {
+                  "label": "None (instant)",
+                  "value": "none"
+                }
+              ]
+            }
+          },
+          {
+            "type": "input",
+            "label": "Transition duration (milliseconds)",
+            "id": "transitionSpeed",
+            "default": "600"
+          },
+          {
+            "type": "boolean",
             "label": "Show navigation arrows",
             "id": "arrows",
             "default": true
           },
           {
-            "type": "checkbox",
+            "type": "boolean",
             "label": "Show pagination dots",
             "id": "dots",
             "default": true
